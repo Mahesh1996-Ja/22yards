@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>About – Academy 22 Yards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">Academy <span>22 Yards</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html" class="active">About</a>
+      <!-- <a href="coaches.html">Coaches</a> -->
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <h1>About the Academy</h1>
+    <p>Building the next generation of confident, skilled cricketers.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <h2>Our Vision</h2>
+      <p>Academy 22 Yards was started with a simple goal – to provide quality cricket coaching with personal attention, modern training methods, and a supportive environment.</p>
+      <p>We believe every player is unique. Our coaches focus on individual strengths, areas of improvement, and mindset so that students not only perform better but also enjoy the game.</p>
+    </div>
+    <div>
+      <h2>Facilities</h2>
+      <ul class="feature-list">
+        <li>Multiple practice nets with turf & matting wickets</li>
+        <li>Bowling machine (where available)</li>
+        <!-- <li>Evening & morning batch options</li> -->
+        <li>Dedicated fitness & fielding drills</li>
+        <li>Performance tracking and feedback</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Academy 22 Yards. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Support popup -->
+<div id="support-popup" class="support-popup">
+  <div class="support-header">
+    <span>Need help?</span>
+    <button id="support-close" aria-label="Close help popup">&times;</button>
+  </div>
+  <p>Hi 👋 Need info about batches, fees, or timings?</p>
+  <button id="support-whatsapp" class="btn-primary btn-small">
+    Chat with coach on WhatsApp
+  </button>
+</div>
+
+<!-- Small badge when popup is closed -->
+<button id="support-badge" class="support-badge">
+  Need help?
+</button>
+
+<script>
+  // Set footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script>
+  // Get elements (may be null on pages where popup not added)
+  const helpPopup    = document.getElementById("support-popup");
+  const helpBadge    = document.getElementById("support-badge");
+  const helpClose    = document.getElementById("support-close");
+  const helpWhatsApp = document.getElementById("support-whatsapp");
+
+  if (helpPopup && helpBadge && helpClose && helpWhatsApp) {
+    // Show popup automatically after page load
+    window.addEventListener("load", function () {
+      setTimeout(() => {
+        helpPopup.style.display = "block";
+      }, 1500); // 1.5s delay
+    });
+
+    // Close popup -> show small badge
+    helpClose.addEventListener("click", function () {
+      helpPopup.style.display = "none";
+      helpBadge.style.display = "inline-flex";
+    });
+
+    // Click badge -> open popup again
+    helpBadge.addEventListener("click", function () {
+      helpPopup.style.display = "block";
+      helpBadge.style.display = "none";
+    });
+
+    // Open WhatsApp chat with you
+    helpWhatsApp.addEventListener("click", function () {
+      const phone = "4049068130"; // your number without + or dashes
+      const msg = encodeURIComponent(
+        "Hi, I want to know more about Academy 22 Yards coaching."
+      );
+      window.open("https://wa.me/" + phone + "?text=" + msg, "_blank");
+    });
+  }
+</script>
+</body>
+</html>
+</body>
+</html>
+

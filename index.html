@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Academy 22 Yards – Cricket Coaching</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Font Awesome for social icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+    crossorigin="anonymous"
+    referrerpolicy="no-referrer"
+  />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <!-- <div class="logo">Academy <span>22 Yards</span></div> -->
+    <nav class="nav">
+      <a href="index.html" class="active">Home</a>
+      <a href="about.html">About</a>
+      <!-- <a href="coaches.html">Coaches</a> -->
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+
+  
+<div class="hero-top-bar">
+  <div class="hero-logo">Academy <span>22 Yards</span></div>
+
+  <div class="hero-social">
+   <a href="https://www.facebook.com/profile.php?id=61586310761551" target="_blank" aria-label="Facebook">
+      <i class="fab fa-facebook-f"></i>
+    </a>
+    <a href="https://x.com" target="_blank" aria-label="X (Twitter)">
+      <i class="fab fa-x-twitter"></i>
+    </a>
+    <a href="https://www.instagram.com/22_yardscricketacademy?igsh=dnE4bmdwYnpmd2Fh&utm_source=qr" target="_blank" aria-label="Instagram">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://youtube.com/@22yardscricketacademy?si=2CHyEQpwqon2ks2t" target="_blank" aria-label="YouTube">
+      <i class="fab fa-youtube"></i>
+    </a>
+    <a href="tel:+14049068130" aria-label="Call Academy 22 Yards">
+      <i class="fas fa-phone-alt"></i>
+    </a>
+  </div>
+</div>
+
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <h1>Train Like a Pro, Play Like a Champion</h1>
+      <h3>Welcome to Academy 22 Yards…</h3>
+      <a href="contact.html" class="btn-primary">Join the Academy</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-3">
+    <div class="card">
+      <h3>Professional Coaching</h3>
+      <p>Structured coaching plans for batting, bowling, fielding, and fitness – suitable for all age groups.</p>
+    </div>
+    <div class="card">
+      <h3>Age Groups</h3>
+      <p>Under‑10, Under‑13, Under‑16 and Open Category batches with limited students for better attention.</p>
+    </div>
+    <div class="card">
+      <h3>Match Practice</h3>
+      <p>Regular practice matches, tournaments, and performance analysis to build real game confidence.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt">
+  <div class="container">
+    <h2 class="section-title">Why Academy 22 Yards?</h2>
+    <ul class="feature-list">
+      <!-- <li>Certified and experienced coaches</li> -->
+      <li>Net practice with turf and matting wickets</li>
+      <li>Video analysis of batting & bowling actions</li>
+      <li>Strength & conditioning sessions</li>
+      <li>Focus on discipline, teamwork, and mindset</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Academy 22 Yards. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Support popup -->
+<div id="support-popup" class="support-popup">
+  <div class="support-header">
+    <span>Need help?</span>
+    <button id="support-close" aria-label="Close help popup">&times;</button>
+  </div>
+  <p>Hi 👋 Need info about batches, fees, or timings?</p>
+  <button id="support-whatsapp" class="btn-primary btn-small">
+    Chat with coach on WhatsApp
+  </button>
+</div>
+
+<!-- Small badge when popup is closed -->
+<button id="support-badge" class="support-badge">
+  Need help?
+</button>
+
+<script>
+  // Set footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script>
+  // Get elements (may be null on pages where popup not added)
+  const helpPopup    = document.getElementById("support-popup");
+  const helpBadge    = document.getElementById("support-badge");
+  const helpClose    = document.getElementById("support-close");
+  const helpWhatsApp = document.getElementById("support-whatsapp");
+
+  if (helpPopup && helpBadge && helpClose && helpWhatsApp) {
+    // Show popup automatically after page load
+    window.addEventListener("load", function () {
+      setTimeout(() => {
+        helpPopup.style.display = "block";
+      }, 1500); // 1.5s delay
+    });
+
+    // Close popup -> show small badge
+    helpClose.addEventListener("click", function () {
+      helpPopup.style.display = "none";
+      helpBadge.style.display = "inline-flex";
+    });
+
+    // Click badge -> open popup again
+    helpBadge.addEventListener("click", function () {
+      helpPopup.style.display = "block";
+      helpBadge.style.display = "none";
+    });
+
+    // Open WhatsApp chat with you
+    helpWhatsApp.addEventListener("click", function () {
+      const phone = "4049068130"; // your number without + or dashes
+      const msg = encodeURIComponent(
+        "Hi, I want to know more about Academy 22 Yards coaching."
+      );
+      window.open("https://wa.me/" + phone + "?text=" + msg, "_blank");
+    });
+  }
+</script>
+</body>
+</html>

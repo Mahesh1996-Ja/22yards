@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Coaches – Academy 22 Yards</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">Academy <span>22 Yards</span></div>
+    <nav class="nav">
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <!-- <a href="coaches.html" class="active">Coaches</a> -->
+      <a href="gallery.html">Gallery</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-header">
+  <div class="container">
+    <h1>Our Coaches</h1>
+    <p>Experienced mentors who live and breathe cricket.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container grid-3">
+    <div class="card coach-card">
+      <h3>Head Coach</h3>
+      <p>Former state‑level cricketer with experience in coaching junior and senior teams. Specialises in batting technique and game awareness.</p>
+    </div>
+    <div class="card coach-card">
+      <h3>Bowling Coach</h3>
+      <p>Focus on pace & swing bowling, run‑up, action correction, and workload management to prevent injuries.</p>
+    </div>
+    <div class="card coach-card">
+      <h3>Fielding & Fitness Coach</h3>
+      <p>Improves agility, reflexes, catching, and ground fielding along with structured fitness routines.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© <span id="year"></span> Academy 22 Yards. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Support popup -->
+<div id="support-popup" class="support-popup">
+  <div class="support-header">
+    <span>Need help?</span>
+    <button id="support-close" aria-label="Close help popup">&times;</button>
+  </div>
+  <p>Hi 👋 Need info about batches, fees, or timings?</p>
+  <button id="support-whatsapp" class="btn-primary btn-small">
+    Chat with coach on WhatsApp
+  </button>
+</div>
+
+<!-- Small badge when popup is closed -->
+<button id="support-badge" class="support-badge">
+  Need help?
+</button>
+
+<script>
+  // Set footer year
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script>
+  // Get elements (may be null on pages where popup not added)
+  const helpPopup    = document.getElementById("support-popup");
+  const helpBadge    = document.getElementById("support-badge");
+  const helpClose    = document.getElementById("support-close");
+  const helpWhatsApp = document.getElementById("support-whatsapp");
+
+  if (helpPopup && helpBadge && helpClose && helpWhatsApp) {
+    // Show popup automatically after page load
+    window.addEventListener("load", function () {
+      setTimeout(() => {
+        helpPopup.style.display = "block";
+      }, 1500); // 1.5s delay
+    });
+
+    // Close popup -> show small badge
+    helpClose.addEventListener("click", function () {
+      helpPopup.style.display = "none";
+      helpBadge.style.display = "inline-flex";
+    });
+
+    // Click badge -> open popup again
+    helpBadge.addEventListener("click", function () {
+      helpPopup.style.display = "block";
+      helpBadge.style.display = "none";
+    });
+
+    // Open WhatsApp chat with you
+    helpWhatsApp.addEventListener("click", function () {
+      const phone = "4049068130"; // your number without + or dashes
+      const msg = encodeURIComponent(
+        "Hi, I want to know more about Academy 22 Yards coaching."
+      );
+      window.open("https://wa.me/" + phone + "?text=" + msg, "_blank");
+    });
+  }
+</script>
+</body>
+</html>
